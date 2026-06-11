@@ -7,7 +7,8 @@ class Masthead < Formula
   head "https://github.com/JoeriDijkstra/masthead-cli.git", branch: "main"
 
   depends_on "elixir" => :build
-  # The escript embeds the Elixir runtime, so only Erlang is needed at run time.
+  # The escript bundles the Elixir/app BEAM files but not the Erlang runtime,
+  # so Erlang is required to run it.
   depends_on "erlang"
 
   def install
@@ -21,7 +22,16 @@ class Masthead < Formula
     system "mix", "deps.get"
     system "mix", "escript.build"
 
-    bin.install "masthead"
+    # The escript is a BEAM archive built against this formula's Erlang. Its
+    # `#!/usr/bin/env escript` shebang would otherwise run under whatever
+    # `escript` is first on the user's PATH — an older OTP there can't load
+    # newer BEAM files and fails with "corrupt atom table". Stash the escript
+    # in libexec and run it through our own pinned Erlang.
+    libexec.install "masthead"
+    (bin/"masthead").write <<~SH
+      #!/bin/bash
+      exec "#{Formula["erlang"].opt_bin}/escript" "#{libexec}/masthead" "$@"
+    SH
   end
 
   test do
