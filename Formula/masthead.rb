@@ -1,7 +1,7 @@
 class Masthead < Formula
   desc "Local preview and packaging for Masthead themes"
   homepage "https://github.com/dijkstrasoftware/masthead-cli"
-  url "https://github.com/dijkstrasoftware/masthead-cli/archive/refs/tags/v0.3.0.tar.gz"
+  url "https://github.com/dijkstrasoftware/masthead-cli/archive/refs/tags/v0.3.1.tar.gz"
   sha256 "39f60620106d8c61d0bc121ca12745535230e05cf003e0d9c0a427d9013d0899"
   license "MIT"
   head "https://github.com/dijkstrasoftware/masthead-cli.git", branch: "main"
