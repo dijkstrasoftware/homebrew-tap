@@ -1,10 +1,10 @@
 class Masthead < Formula
   desc "Local preview and packaging for Masthead themes"
-  homepage "https://github.com/JoeriDijkstra/masthead-cli"
-  url "https://github.com/JoeriDijkstra/masthead-cli/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "bbd6a9ee3c07b004bfcf2e2f374c051ce2304eebc30796a1ac1dc25751d25b95"
+  homepage "https://github.com/dijkstrasoftware/masthead-cli"
+  url "https://github.com/dijkstrasoftware/masthead-cli/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "39f60620106d8c61d0bc121ca12745535230e05cf003e0d9c0a427d9013d0899"
   license "MIT"
-  head "https://github.com/JoeriDijkstra/masthead-cli.git", branch: "main"
+  head "https://github.com/dijkstrasoftware/masthead-cli.git", branch: "main"
 
   depends_on "elixir" => :build
   # The escript bundles the Elixir/app BEAM files but not the Erlang runtime,

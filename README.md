@@ -1,17 +1,21 @@
-# JoeriDijkstra/homebrew-tap
+# dijkstrasoftware/homebrew-tap
 
 Homebrew formulae for my tools.
+
+> **Note:** This tap moved to
+> <https://github.com/dijkstrasoftware/homebrew-tap>, and the `masthead` CLI
+> moved to <https://github.com/dijkstrasoftware/masthead-cli>.
 
 ## Install
 
 ```sh
-brew install joeridijkstra/tap/masthead
+brew install dijkstrasoftware/tap/masthead
 ```
 
 (or, in two steps:)
 
 ```sh
-brew tap joeridijkstra/tap
+brew tap dijkstrasoftware/tap
 brew install masthead
 ```
 
@@ -21,11 +25,11 @@ brew install masthead
   [Masthead](https://masthead.site) themes. Build a theme, run
   `masthead preview` to see it live, `masthead validate` to check it, and
   `masthead package` to produce an installable zip.
-  Source: <https://github.com/JoeriDijkstra/masthead-cli>
+  Source: <https://github.com/dijkstrasoftware/masthead-cli>
 
   ```sh
-  brew install joeridijkstra/tap/masthead          # latest release
-  brew install --HEAD joeridijkstra/tap/masthead   # track main
+  brew install dijkstrasoftware/tap/masthead          # latest release
+  brew install --HEAD dijkstrasoftware/tap/masthead   # track main
   ```
 
 ## Releasing a new version
@@ -36,7 +40,7 @@ brew install masthead
    ```
 2. Compute the tarball checksum:
    ```sh
-   curl -sL https://github.com/JoeriDijkstra/masthead-cli/archive/refs/tags/v<X.Y.Z>.tar.gz \
+   curl -sL https://github.com/dijkstrasoftware/masthead-cli/archive/refs/tags/v<X.Y.Z>.tar.gz \
      | shasum -a 256
    ```
 3. Update `url` and `sha256` in `Formula/masthead.rb`, commit, and push.
