@@ -32,7 +32,23 @@ brew install masthead
   brew install --HEAD dijkstrasoftware/tap/masthead   # track main
   ```
 
+- **protolith** — work on a [Protolith](https://protolith.systems) site from
+  the command line, with the studio Assistant's tools, for people and agents
+  (Claude Code and others). `protolith login`, `protolith connect <app>`, then
+  `protolith instructions` and `protolith call <tool>`; `man protolith` has the
+  rest. Prebuilt for macOS and Linux.
+  Source: <https://github.com/dijkstrasoftware/protolith-cli>
+
+  ```sh
+  brew install dijkstrasoftware/tap/protolith
+  ```
+
 ## Releasing a new version
+
+**protolith** releases itself: a `v<X.Y.Z>` tag on `protolith-cli` runs
+GoReleaser, which writes `Formula/protolith.rb` here. Don't edit it by hand.
+
+**masthead**, by hand:
 
 1. Bump `@version` in `mix.exs` and tag the release on `masthead-cli`:
    ```sh
